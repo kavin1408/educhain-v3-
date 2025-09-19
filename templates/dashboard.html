@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard | EduChain{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>My Certificates</h3>
+  {% if session.role in ['university', 'admin'] %}
+  <a href="{{ url_for('add_certificate') }}" class="btn btn-success">Add Certificate</a>
+  {% endif %}
+  </div>
+
+{% if certs and certs|length > 0 %}
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Issued Date</th>
+          <th style="min-width: 280px;">Blockchain ID</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in certs %}
+        <tr>
+          <td>{{ c['name'] }}</td>
+          <td>{{ c['issued_date'] }}</td>
+          <td>
+            <div class="d-flex align-items-center gap-2">
+              <code class="small" style="font-size: 0.8rem;">{{ c['blockchain_id'] }}</code>
+              <button class="btn btn-outline-secondary btn-sm copy-btn" type="button" data-hash="{{ c['blockchain_id'] }}">Copy</button>
+            </div>
+          </td>
+          <td>
+            <a class="btn btn-sm btn-primary" href="{{ url_for('download', certificate_id=c['id']) }}">Download</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="alert alert-info">No certificates yet. Add your first one!</div>
+{% endif %}
+{% endblock %}
+
+

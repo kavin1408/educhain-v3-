@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-12 d-flex justify-content-between align-items-center mb-3">
+    <h3>Management (God)</h3>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('god_logout') }}">Logout</a>
+  </div>
+
+  <div class="col-12 col-lg-6 mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h5>Users <span class="badge text-bg-secondary">{{ users_list|length }}</span></h5>
+      <div class="d-flex gap-2">
+        <a href="{{ url_for('god_users_create') }}" class="btn btn-sm btn-success">Add User</a>
+        <a href="{{ url_for('god_users_create', role='corporate') }}" class="btn btn-sm btn-outline-success">Add Corporate</a>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Identifier</th>
+            <th>Role</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if users_list and users_list|length > 0 %}
+            {% for u in users_list %}
+            <tr>
+              <td>{{ u['id'] }}</td>
+              <td>{{ u['name'] }}</td>
+              <td>{{ u['email'] }}</td>
+              <td>
+                {% if (u['role'] or 'student') == 'student' %}Student ID: {{ u['student_id'] or '-' }}
+                {% elif (u['role'] or '') == 'university' %}University ID: {{ u['student_id'] or '-' }}
+                {% elif (u['role'] or '') == 'corporate' %}Corporate ID: {{ u['student_id'] or '-' }}
+                {% else %}-{% endif %}
+              </td>
+              <td>
+                {% set r = (u['role'] or 'student') %}
+                <span class="badge {% if r=='student' %}text-bg-info{% elif r=='university' %}text-bg-primary{% elif r=='corporate' %}text-bg-warning{% elif r=='god' %}text-bg-danger{% else %}text-bg-secondary{% endif %}">{{ r }}</span>
+              </td>
+              <td class="d-flex gap-2">
+                <a class="btn btn-sm btn-primary" href="{{ url_for('god_users_edit', user_id=u['id']) }}">Edit</a>
+                <form method="post" action="{{ url_for('god_users_delete', user_id=u['id']) }}" onsubmit="return confirm('Delete user?')">
+                  <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="6" class="text-center text-muted">No users found.</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-6 mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h5>Universities <span class="badge text-bg-secondary">{{ universities_list|length }}</span></h5>
+      <a href="{{ url_for('god_universities_create') }}" class="btn btn-sm btn-success">Add University</a>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>University ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if universities_list and universities_list|length > 0 %}
+            {% for uni in universities_list %}
+            <tr>
+              <td>{{ uni['id'] }}</td>
+              <td>{{ uni['university_id'] }}</td>
+              <td><a href="{{ url_for('god_university_detail', uni_id=uni['id']) }}">{{ uni['name'] }}</a></td>
+              <td>{{ uni['email'] }}</td>
+              <td>{{ uni['address'] }}</td>
+              <td class="d-flex gap-2">
+                <a class="btn btn-sm btn-primary" href="{{ url_for('god_universities_edit', uni_id=uni['id']) }}">Edit</a>
+                <form method="post" action="{{ url_for('god_universities_delete', uni_id=uni['id']) }}" onsubmit="return confirm('Delete university?')">
+                  <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="6" class="text-center text-muted">No universities found.</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="col-12 mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h5>Corporate Accounts <span class="badge text-bg-secondary">{{ corporates_list|length }}</span></h5>
+      <a href="{{ url_for('god_users_create', role='corporate') }}" class="btn btn-sm btn-success">Add Corporate</a>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if corporates_list and corporates_list|length > 0 %}
+            {% for c in corporates_list %}
+            <tr>
+              <td>{{ c['id'] }}</td>
+              <td>{{ c['name'] }}</td>
+              <td>{{ c['email'] }}</td>
+              <td class="d-flex gap-2">
+                <a class="btn btn-sm btn-primary" href="{{ url_for('god_users_edit', user_id=c['id']) }}">Edit</a>
+                <form method="post" action="{{ url_for('god_users_delete', user_id=c['id']) }}" onsubmit="return confirm('Delete corporate?')">
+                  <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="4" class="text-center text-muted">No corporate accounts found.</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

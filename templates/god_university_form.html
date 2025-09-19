@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h4 class="mb-3">{{ 'Create University' if mode == 'create' else 'Edit University' }}</h4>
+        <form method="post">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">University ID</label>
+              <input type="text" name="university_id" class="form-control" value="{{ uni['university_id'] if uni else '' }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Name</label>
+              <input type="text" name="name" class="form-control" value="{{ uni['name'] if uni else '' }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-control" value="{{ uni['email'] if uni else '' }}" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Phone</label>
+              <input type="text" name="phone" class="form-control" value="{{ uni['phone'] if uni else '' }}">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Password {{ '(leave blank to keep)' if mode == 'edit' else '' }}</label>
+              <input type="password" name="password" class="form-control" {{ '' if mode == 'edit' else 'required' }}>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Address</label>
+              <textarea name="address" class="form-control" rows="3">{{ uni['address'] if uni else '' }}</textarea>
+            </div>
+          </div>
+          <div class="mt-3 d-flex gap-2">
+            <button class="btn btn-primary" type="submit">{{ 'Create' if mode == 'create' else 'Save' }}</button>
+            <a class="btn btn-secondary" href="{{ url_for('god_management') }}">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
